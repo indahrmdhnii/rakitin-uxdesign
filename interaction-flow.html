@@ -55,415 +55,934 @@
                     respon otomatis Sistem AR.</p>
             </header>
 
-            <div class="diagram-header">
-                <div>
-                    <div class="eyebrow">Rakitin · AR App · Interaction Flow</div>
-                    <div class="page-title-ad">Activity <em>Diagram</em></div>
+            <style>
+                /* Activity Diagram Scoped Styles */
+                .diagram-ad {
+                    --user-fill: #EEF3FA;
+                    --user-border: #B0C4DE;
+                    --user-accent: #4A6FA5;
+                    --user-text: #1C3D6B;
+                    --system-fill: #EEF7F2;
+                    --system-border: #8DC4A8;
+                    --system-accent: #2D7D52;
+                    --system-text: #1A4D32;
+                    --decision-fill: #F5F0E8;
+                    --decision-border: #C4B49A;
+                    --decision-accent: #7A6C55;
+                    --decision-text: #5C4A2A;
+                    --terminal-start: #2C3E50;
+                    --terminal-end: #2D7D52;
+                    --card-bg: #FFFFFF;
+                    --border-main: #DDE1E7;
+                    --border-arrow: #BCC4CC;
+                    --ad-heading: #1C2B3A;
+                    --ad-body: #4A5568;
+                    --ad-muted: #8A9BB0;
+                    --ad-page-bg: #F4F5F7;
+                    --card-shadow: 0 2px 6px rgba(20, 30, 60, 0.06);
+
+                    border: 1px solid var(--border-main);
+                    border-radius: 18px;
+                    padding: 28px 32px 24px;
+                    background: var(--card-bg);
+                }
+
+                /* HEADER */
+                .diagram-ad .diagram-header-ad {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 18px;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                }
+
+                .diagram-ad .eyebrow-ad {
+                    font-size: 11px;
+                    letter-spacing: .12em;
+                    text-transform: uppercase;
+                    color: var(--ad-muted);
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                }
+
+                .diagram-ad .page-title-ad {
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: var(--ad-heading);
+                }
+
+                .diagram-ad .page-title-ad em {
+                    font-style: normal;
+                    color: var(--user-accent);
+                }
+
+                .diagram-ad .legend-ad {
+                    display: flex;
+                    gap: 18px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                }
+
+                .diagram-ad .legend-item-ad {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 12px;
+                    color: var(--ad-body);
+                    font-weight: 500;
+                }
+
+                .diagram-ad .legend-shape-ad {
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 4px;
+                    flex-shrink: 0;
+                }
+
+                .diagram-ad .legend-shape-ad.user {
+                    background: var(--user-fill);
+                    border: 2px solid var(--user-accent);
+                }
+
+                .diagram-ad .legend-shape-ad.system {
+                    background: var(--system-fill);
+                    border: 2px solid var(--system-accent);
+                }
+
+                .diagram-ad .legend-shape-ad.decision {
+                    background: var(--decision-fill);
+                    border: 2px solid var(--decision-accent);
+                    border-radius: 50%;
+                }
+
+                .diagram-ad .legend-shape-ad.terminal {
+                    background: #eef0f2;
+                    border: 2px solid var(--terminal-start);
+                    border-radius: 50%;
+                }
+
+                /* LANES */
+                .diagram-ad .lane-headers-ad {
+                    display: grid;
+                    grid-template-columns: 1fr 60px 1fr;
+                    gap: 0;
+                    margin-bottom: 6px;
+                }
+
+                .diagram-ad .lane-header-ad {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 14px;
+                    border-radius: 10px 10px 0 0;
+                    font-weight: 700;
+                    font-size: 14px;
+                }
+
+                .diagram-ad .lane-header-ad.lane-user {
+                    background: var(--user-fill);
+                    color: var(--user-text);
+                }
+
+                .diagram-ad .lane-header-ad.lane-system {
+                    background: var(--system-fill);
+                    color: var(--system-text);
+                    grid-column: 3;
+                }
+
+                .diagram-ad .lane-dot-ad {
+                    width: 9px;
+                    height: 9px;
+                    border-radius: 50%;
+                    background: currentColor;
+                }
+
+                .diagram-ad .lane-body-flow-ad {
+                    display: flex;
+                    flex-direction: column;
+                    border: 1px dashed var(--border-main);
+                    border-radius: 0 0 10px 10px;
+                    overflow: visible;
+                    position: relative;
+                    background: var(--ad-page-bg);
+                }
+
+                .diagram-ad .lane-body-flow-ad::before,
+                .diagram-ad .lane-body-flow-ad::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    bottom: 0;
+                    width: 1px;
+                    background: var(--border-main);
+                }
+
+                .diagram-ad .lane-body-flow-ad::before {
+                    left: calc(50% - 30px);
+                }
+
+                .diagram-ad .lane-body-flow-ad::after {
+                    left: calc(50% + 30px);
+                }
+
+                /* SECTION DIVIDER */
+                .diagram-ad .section-divider-flow-ad {
+                    display: flex;
+                    justify-content: center;
+                    padding: 14px 0 6px;
+                }
+
+                .diagram-ad .section-tag-flow-ad {
+                    font-size: 11px;
+                    font-weight: 700;
+                    letter-spacing: .08em;
+                    text-transform: uppercase;
+                    padding: 5px 16px;
+                    border-radius: 999px;
+                    color: #fff;
+                    white-space: nowrap;
+                }
+
+                .diagram-ad .tag-init {
+                    background: var(--decision-accent);
+                }
+
+                .diagram-ad .tag-scan {
+                    background: var(--user-accent);
+                }
+
+                .diagram-ad .tag-ar {
+                    background: var(--user-text);
+                }
+
+                .diagram-ad .tag-nav {
+                    background: var(--decision-text);
+                }
+
+                .diagram-ad .tag-end {
+                    background: var(--system-accent);
+                }
+
+                .diagram-ad .tag-reward {
+                    background: var(--system-text);
+                }
+
+                /* TERMINAL */
+                .diagram-ad .terminal-row-flow-ad {
+                    display: flex;
+                    justify-content: center;
+                    padding: 8px 0 16px;
+                }
+
+                .diagram-ad .node-terminal-ad {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: #eef0f2;
+                    border: 2px solid var(--terminal-start);
+                    color: var(--terminal-start);
+                    font-size: 16px;
+                    font-weight: 700;
+                }
+
+                .diagram-ad .node-terminal-ad.end {
+                    background: var(--system-fill);
+                    border: 2px solid var(--terminal-end);
+                    color: var(--terminal-end);
+                }
+
+                /* ROWS */
+                .diagram-ad .step-row-ad {
+                    display: grid;
+                    grid-template-columns: 1fr 60px 1fr;
+                    align-items: center;
+                    padding: 6px 16px;
+                    min-height: 50px;
+                }
+
+                .diagram-ad .step-row-col-ad {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 6px 8px;
+                }
+
+                .diagram-ad .step-row-col-ad.lane-user {
+                    align-items: flex-end;
+                }
+
+                .diagram-ad .step-row-col-ad.lane-system {
+                    align-items: flex-start;
+                }
+
+                /* FLOW ARROW */
+                .diagram-ad .flow-arrow-ad {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    height: 14px;
+                    width: 2px;
+                }
+
+                .diagram-ad .flow-arrow-line-ad {
+                    width: 2px;
+                    height: 10px;
+                    background: var(--border-arrow);
+                }
+
+                .diagram-ad .flow-arrow-head-ad {
+                    width: 0;
+                    height: 0;
+                    border-left: 4px solid transparent;
+                    border-right: 4px solid transparent;
+                    border-top: 5px solid var(--border-arrow);
+                    margin-top: -1px;
+                }
+
+                /* ACTION NODES */
+                .diagram-ad .node-action-flow-ad {
+                    border-radius: 12px;
+                    padding: 10px 16px;
+                    width: 100%;
+                    max-width: 380px;
+                    box-shadow: var(--card-shadow);
+                    position: relative;
+                }
+
+                .diagram-ad .user-node-ad {
+                    background: var(--user-fill);
+                    border: 1.5px solid var(--user-border);
+                }
+
+                .diagram-ad .system-node-ad {
+                    background: var(--system-fill);
+                    border: 1.5px solid var(--system-border);
+                }
+
+                .diagram-ad .step-badge-ad {
+                    position: absolute;
+                    top: -10px;
+                    font-size: 11px;
+                    font-weight: 800;
+                    color: #fff;
+                    border-radius: 999px;
+                    padding: 2px 8px;
+                }
+
+                .diagram-ad .user-node-ad .step-badge-ad {
+                    background: var(--user-accent);
+                    right: -10px;
+                }
+
+                .diagram-ad .system-node-ad .step-badge-ad {
+                    background: var(--system-accent);
+                    left: -10px;
+                }
+
+                .diagram-ad .node-label-ad {
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    line-height: 1.35;
+                }
+
+                .diagram-ad .user-node-ad .node-label-ad {
+                    color: var(--user-text);
+                }
+
+                .diagram-ad .system-node-ad .node-label-ad {
+                    color: var(--system-text);
+                }
+
+                .diagram-ad .node-sublabel-ad {
+                    font-size: 11.5px;
+                    color: var(--ad-muted);
+                    margin-top: 3px;
+                    font-weight: 400;
+                }
+
+                /* CROSS LINK */
+                .diagram-ad .cross-link-ad {
+                    position: relative;
+                    height: 100%;
+                    min-height: 50px;
+                }
+
+                .diagram-ad .cross-link-line-ad {
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    right: 0;
+                    height: 2.5px;
+                    background: var(--border-arrow);
+                    transform: translateY(-50%);
+                    z-index: 1;
+                }
+
+                .diagram-ad .cross-link-arrowhead-ad {
+                    position: absolute;
+                    top: 50%;
+                    width: 0;
+                    height: 0;
+                    transform: translateY(-50%);
+                    border-top: 5px solid transparent;
+                    border-bottom: 5px solid transparent;
+                }
+
+                .diagram-ad .cross-link-ad.to-system .cross-link-arrowhead-ad {
+                    right: -1px;
+                    border-left: 6px solid var(--border-arrow);
+                }
+
+                .diagram-ad .cross-link-ad.to-user .cross-link-arrowhead-ad {
+                    left: -1px;
+                    border-right: 6px solid var(--border-arrow);
+                }
+
+                .diagram-ad .cross-link-tag-ad {
+                    position: absolute;
+                    top: -9px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: var(--card-bg);
+                    border: 1px solid var(--border-main);
+                    color: var(--ad-body);
+                    font-size: 10px;
+                    font-weight: 600;
+                    padding: 2px 8px;
+                    border-radius: 999px;
+                    white-space: nowrap;
+                    z-index: 2;
+                }
+
+                /* DECISION */
+                .diagram-ad .decision-wrap-ad {
+                    width: 100%;
+                    max-width: 380px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 6px;
+                }
+
+                .diagram-ad .decision-row-ad {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .diagram-ad .node-decision-ad {
+                    width: 92px;
+                    height: 92px;
+                    background: var(--decision-fill);
+                    border: 1.5px solid var(--decision-border);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    box-shadow: var(--card-shadow);
+                    flex-shrink: 0;
+                }
+
+                .diagram-ad .node-decision-label-ad {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: var(--decision-text);
+                    line-height: 1.3;
+                }
+
+                .diagram-ad .branch-label-ad {
+                    font-size: 11px;
+                    font-weight: 700;
+                    padding: 2px 9px;
+                    border-radius: 999px;
+                }
+
+                .diagram-ad .branch-label-ad.branch-no {
+                    background: #f7e9e3;
+                    color: #a05a3c;
+                }
+
+                .diagram-ad .branch-label-ad.branch-yes {
+                    background: var(--system-fill);
+                    color: var(--system-text);
+                }
+
+                .diagram-ad .decision-note-ad {
+                    font-size: 11px;
+                    color: var(--ad-muted);
+                    text-align: center;
+                    font-style: italic;
+                }
+
+                /* NOTE BOX */
+                .diagram-ad .note-box-flow-ad {
+                    width: 100%;
+                    max-width: 380px;
+                    background: var(--decision-fill);
+                    border: 1px dashed var(--decision-border);
+                    border-radius: 10px;
+                    padding: 8px 14px;
+                    font-size: 11.5px;
+                    color: var(--decision-text);
+                    text-align: center;
+                    font-style: italic;
+                    margin-bottom: 4px;
+                }
+
+                /* FOOTER */
+                .diagram-ad .diagram-footer-ad {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 20px;
+                    padding-top: 14px;
+                    border-top: 1px solid var(--border-main);
+                    font-size: 11px;
+                    color: var(--ad-muted);
+                    flex-wrap: wrap;
+                    gap: 6px;
+                }
+            </style>
+
+            <div class="diagram-ad">
+
+                <div class="diagram-header-ad">
+                    <div>
+                        <div class="eyebrow-ad">Rakitin · AR App · Interaction Flow</div>
+                        <div class="page-title-ad">Activity <em>Diagram</em></div>
+                    </div>
+                    <div class="legend-ad">
+                        <div class="legend-item-ad">
+                            <div class="legend-shape-ad user"></div><span>Aksi Pengguna</span>
+                        </div>
+                        <div class="legend-item-ad">
+                            <div class="legend-shape-ad system"></div><span>Respons Sistem</span>
+                        </div>
+                        <div class="legend-item-ad">
+                            <div class="legend-shape-ad decision"></div><span>Keputusan</span>
+                        </div>
+                        <div class="legend-item-ad">
+                            <div class="legend-shape-ad terminal"></div><span>Start / End</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="legend-ad">
-                    <div class="legend-item-ad">
-                        <div class="legend-shape user"></div>
-                        <span class="legend-text">Aksi Pengguna</span>
-                    </div>
-                    <div class="legend-item-ad">
-                        <div class="legend-shape system"></div>
-                        <span class="legend-text">Respons Sistem</span>
-                    </div>
-                    <div class="legend-item-ad">
-                        <div class="legend-shape decision"></div>
-                        <span class="legend-text">Keputusan</span>
-                    </div>
-                    <div class="legend-item-ad">
-                        <div class="legend-shape terminal"></div>
-                        <span class="legend-text">Start / End</span>
-                    </div>
-                </div>
-            </div>
 
-            <div class="diagram">
-
-                <!-- LANE HEADERS -->
-                <div class="lane-headers">
-                    <div class="lane-header lane-user">
-                        <div class="lane-dot"></div>
-                        <div class="lane-title">Pengguna</div>
+                <div class="lane-headers-ad">
+                    <div class="lane-header-ad lane-user">
+                        <div class="lane-dot-ad"></div>
+                        <div>Pengguna</div>
                     </div>
-                    <div class="lane-header lane-system">
-                        <div class="lane-dot"></div>
-                        <div class="lane-title">Sistem AR</div>
+                    <div></div>
+                    <div class="lane-header-ad lane-system">
+                        <div class="lane-dot-ad"></div>
+                        <div>Sistem AR</div>
                     </div>
                 </div>
 
-                <!-- LANE BODY -->
-                <div class="lane-body-flow">
+                <div class="lane-body-flow-ad">
 
-                    <!-- ── INIT ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-init">Inisiasi</span>
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-init">Inisiasi</span>
                     </div>
 
-                    <!-- START -->
-                    <div class="terminal-row-flow">
-                        <div class="node-terminal start">▶</div>
+                    <div class="terminal-row-flow-ad">
+                        <div class="node-terminal-ad start">▶</div>
                     </div>
 
-                    <!-- Row: Buka Aplikasi -> memicu -> Load Splash Screen -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">1</div>
-                                <div class="node-label">Buka Aplikasi Rakitin</div>
-                                <div class="node-sublabel">tap ikon di homescreen</div>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
                             </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">memicu</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S1</div>
-                                <div class="node-label">Load Splash Screen & Inisiasi AR Engine</div>
-                                <div class="node-sublabel">ARCore / ARKit initialize</div>
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">1</div>
+                                <div class="node-label-ad">Buka Aplikasi Rakitin</div>
+                                <div class="node-sublabel-ad">tap ikon di homescreen</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Row: Izinkan Akses Kamera -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">2</div>
-                                <div class="node-label">Izinkan Akses Kamera</div>
-                                <div class="node-sublabel">grant camera permission</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">memicu</span>
                         </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system"></div>
-                    </div>
-
-                    <!-- ── SCAN ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-scan">Scanning & Trigger</span>
-                    </div>
-
-                    <!-- Row: Letakkan Alas Datar -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">3</div>
-                                <div class="node-label">Letakkan Alas Datar Kemasan di Lantai / Meja</div>
-                                <div class="node-sublabel">gambar pada alas menghadap ke atas</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system"></div>
-                    </div>
-
-                    <!-- Row: Arahkan Kamera -> mengarahkan -> Deteksi & Kenali Gambar -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">4</div>
-                                <div class="node-label">Arahkan Kamera ke Gambar pada Alas Datar</div>
-                                <div class="node-sublabel">image target scanning</div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S1</div>
+                                <div class="node-label-ad">Load Splash Screen & Inisiasi AR Engine</div>
+                                <div class="node-sublabel-ad">ARCore / ARKit initialize</div>
                             </div>
                         </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">mengarahkan</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S2</div>
-                                <div class="node-label">Deteksi & Kenali Gambar (Image Recognition)</div>
-                                <div class="node-sublabel">image tracking aktif</div>
+                    </div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">2</div>
+                                <div class="node-label-ad">Izinkan Akses Kamera</div>
+                                <div class="node-sublabel-ad">grant camera permission</div>
                             </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system"></div>
+                    </div>
+
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-scan">Scanning &
+                            Trigger</span></div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">3</div>
+                                <div class="node-label-ad">Letakkan Alas Datar Kemasan di Lantai / Meja</div>
+                                <div class="node-sublabel-ad">gambar pada alas menghadap ke atas</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system"></div>
+                    </div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">4</div>
+                                <div class="node-label-ad">Arahkan Kamera ke Gambar pada Alas Datar</div>
+                                <div class="node-sublabel-ad">image target scanning</div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">mengarahkan</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S2</div>
+                                <div class="node-label-ad">Deteksi & Kenali Gambar (Image Recognition)</div>
+                                <div class="node-sublabel-ad">image tracking aktif</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row: Decision - Gambar dikenali? -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user"></div>
-                        <div class="cross-link to-user">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">ulangi scan → Langkah 4</span>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user"></div>
+                        <div class="cross-link-ad to-user">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">ulangi scan → Langkah 4</span>
                         </div>
-                        <div class="step-row-col lane-system">
-                            <div class="decision-wrap">
-                                <div class="decision-row">
-                                    <span class="branch-label branch-no">Tidak</span>
-                                    <div class="node-decision"><div class="node-decision-label">Gambar<br>dikenali?</div></div>
-                                    <span class="branch-label branch-yes">Ya</span>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="decision-wrap-ad">
+                                <div class="decision-row-ad">
+                                    <span class="branch-label-ad branch-no">Tidak</span>
+                                    <div class="node-decision-ad">
+                                        <div class="node-decision-label-ad">Gambar<br>dikenali?</div>
+                                    </div>
+                                    <span class="branch-label-ad branch-yes">Ya</span>
                                 </div>
-                                <div class="decision-note">Tidak → ulangi pemindaian gambar (kembali ke Langkah 4)</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                    </div>
-
-                    <!-- Row: Muat Data Produk -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user"></div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S3</div>
-                                <div class="node-label">Muat Data Produk & Panduan Perakitan</div>
-                                <div class="node-sublabel">fetch assembly guide data</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ── AR OVERLAY ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-ar">AR Overlay & Label Komponen</span>
-                    </div>
-
-                    <!-- Row: Tampilkan Label -> menampilkan label -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user"></div>
-                        <div class="cross-link to-user">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">menampilkan label</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S4</div>
-                                <div class="node-label">Tampilkan Label Nama & Identifikasi Komponen via AR Overlay</div>
-                                <div class="node-sublabel">object recognition + label render</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                    </div>
-
-                    <!-- Row: Lihat Label AR + note -> memicu animasi step 1 -> Animasi 3D Step Pertama -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="note-box-flow">Semua komponen telah dikeluarkan dari kemasan & tersebar di sekitar alas</div>
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">5</div>
-                                <div class="node-label">Lihat Label AR yang Muncul di Setiap Komponen</div>
-                                <div class="node-sublabel">nama, nomor & ukuran komponen</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">memicu animasi step 1</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S5</div>
-                                <div class="node-label">Tampilkan Animasi 3D Step Pertama di Atas Alas Datar</div>
-                                <div class="node-sublabel">3D overlay anchor = gambar alas</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ── NAVIGASI ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-nav">Navigasi Mandiri</span>
-                    </div>
-
-                    <!-- Row: Ikuti Animasi 3D -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">6</div>
-                                <div class="node-label">Ikuti Animasi 3D, Rakit Komponen Sesuai Panduan</div>
-                                <div class="node-sublabel">aksi fisik nyata oleh pengguna</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system"></div>
-                    </div>
-
-                    <!-- Row: Tap Layar -> memicu update tampilan -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">7</div>
-                                <div class="node-label">Tap Layar untuk Lanjut / Kembali ke Step Sebelumnya</div>
-                                <div class="node-sublabel">navigasi mandiri step by step</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">memicu update tampilan</span>
-                        </div>
-                        <div class="step-row-col lane-system"></div>
-                    </div>
-
-                    <!-- Row: Decision - Step selesai? -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="decision-wrap">
-                                <div class="decision-row">
-                                    <span class="branch-label branch-no">Tidak</span>
-                                    <div class="node-decision"><div class="node-decision-label">Step<br>selesai?</div></div>
-                                    <span class="branch-label branch-yes">Ya</span>
+                                <div class="decision-note-ad">Tidak → ulangi pemindaian gambar (kembali ke Langkah 4)
                                 </div>
-                                <div class="decision-note">Tidak → ulangi Langkah 6–7</div>
                             </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
                         </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system"></div>
                     </div>
 
-                    <!-- Row: Decision - Semua step done? -> update animasi -> Update Animasi 3D -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="decision-wrap">
-                                <div class="decision-row">
-                                    <span class="branch-label branch-no">Tidak</span>
-                                    <div class="node-decision"><div class="node-decision-label">Semua<br>step done?</div></div>
-                                    <span class="branch-label branch-yes">Ya</span>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user"></div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S3</div>
+                                <div class="node-label-ad">Muat Data Produk & Panduan Perakitan</div>
+                                <div class="node-sublabel-ad">fetch assembly guide data</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-ar">AR Overlay & Label
+                            Komponen</span></div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user"></div>
+                        <div class="cross-link-ad to-user">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">menampilkan label</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S4</div>
+                                <div class="node-label-ad">Tampilkan Label Nama & Identifikasi Komponen via AR Overlay
                                 </div>
-                                <div class="decision-note">Tidak → update animasi ke step berikutnya</div>
+                                <div class="node-sublabel-ad">object recognition + label render</div>
                             </div>
-                        </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">update animasi</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S6</div>
-                                <div class="node-label">Update Animasi 3D ke Step Berikutnya</div>
-                                <div class="node-sublabel">re-render overlay di alas datar</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                        </div>
-                    </div>
-
-                    <!-- Row: Highlight Komponen -> menyoroti komponen -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user"></div>
-                        <div class="cross-link to-user">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">menyoroti komponen</span>
-                        </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S7</div>
-                                <div class="node-label">Highlight Komponen yang Diperlukan di Step Ini</div>
-                                <div class="node-sublabel">focus AR label on active part</div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ── SELESAI ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-end">Selesai</span>
-                    </div>
-
-                    <!-- Row: Furnitur Selesai -> memicu layar sukses -> Layar Sukses -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">8</div>
-                                <div class="node-label">Furnitur Selesai Dirakit</div>
-                                <div class="node-sublabel">perakitan berhasil</div>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="note-box-flow-ad">Semua komponen telah dikeluarkan dari kemasan & tersebar di
+                                sekitar alas</div>
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">5</div>
+                                <div class="node-label-ad">Lihat Label AR yang Muncul di Setiap Komponen</div>
+                                <div class="node-sublabel-ad">nama, nomor & ukuran komponen</div>
                             </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
                         </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">memicu layar sukses</span>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">memicu animasi step 1</span>
                         </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S8</div>
-                                <div class="node-label">Tampilkan Layar Sukses & Hasil Akhir 3D Preview</div>
-                                <div class="node-sublabel">completion screen + AR final view</div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S5</div>
+                                <div class="node-label-ad">Tampilkan Animasi 3D Step Pertama di Atas Alas Datar</div>
+                                <div class="node-sublabel-ad">3D overlay anchor = gambar alas</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Row: Lihat Layar Sukses -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">9</div>
-                                <div class="node-label">Lihat Layar Sukses & Preview Hasil Akhir 3D</div>
-                                <div class="node-sublabel">membandingkan dengan furnitur yang baru dirakit</div>
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-nav">Navigasi
+                            Mandiri</span></div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">6</div>
+                                <div class="node-label-ad">Ikuti Animasi 3D, Rakit Komponen Sesuai Panduan</div>
+                                <div class="node-sublabel-ad">aksi fisik nyata oleh pengguna</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
                             </div>
                         </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system"></div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system"></div>
                     </div>
 
-                    <!-- ── FEEDBACK & REWARD ── -->
-                    <div class="section-divider-flow">
-                        <span class="section-tag-flow tag-reward">Feedback & Reward</span>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">7</div>
+                                <div class="node-label-ad">Tap Layar untuk Lanjut / Kembali ke Step Sebelumnya</div>
+                                <div class="node-sublabel-ad">navigasi mandiri step by step</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">memicu update tampilan</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system"></div>
                     </div>
 
-                    <!-- Row: Beri Rating -> memicu pencatatan -> Catat Rating -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">10</div>
-                                <div class="node-label">Beri Rating Pengalaman Penggunaan</div>
-                                <div class="node-sublabel">in-app rating</div>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="decision-wrap-ad">
+                                <div class="decision-row-ad">
+                                    <span class="branch-label-ad branch-no">Tidak</span>
+                                    <div class="node-decision-ad">
+                                        <div class="node-decision-label-ad">Step<br>selesai?</div>
+                                    </div>
+                                    <span class="branch-label-ad branch-yes">Ya</span>
+                                </div>
+                                <div class="decision-note-ad">Tidak → ulangi Langkah 6–7</div>
                             </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
                         </div>
-                        <div class="cross-link to-system">
-                            <div class="cross-link-line"></div>
-                            <div class="cross-link-arrowhead"></div>
-                            <span class="cross-link-tag">memicu pencatatan</span>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system"></div>
+                    </div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="decision-wrap-ad">
+                                <div class="decision-row-ad">
+                                    <span class="branch-label-ad branch-no">Tidak</span>
+                                    <div class="node-decision-ad">
+                                        <div class="node-decision-label-ad">Semua<br>step done?</div>
+                                    </div>
+                                    <span class="branch-label-ad branch-yes">Ya</span>
+                                </div>
+                                <div class="decision-note-ad">Tidak → update animasi ke step berikutnya</div>
+                            </div>
                         </div>
-                        <div class="step-row-col lane-system">
-                            <div class="node-action node-action-flow system-node">
-                                <div class="step-badge">S9</div>
-                                <div class="node-label">Catat Rating & Berikan Badge Pencapaian</div>
-                                <div class="node-sublabel">achievement badge unlocked</div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">update animasi</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S6</div>
+                                <div class="node-label-ad">Update Animasi 3D ke Step Berikutnya</div>
+                                <div class="node-sublabel-ad">re-render overlay di alas datar</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Row: Bagikan Hasil + End -->
-                    <div class="step-row">
-                        <div class="step-row-col lane-user">
-                            <div class="node-action node-action-flow user-node">
-                                <div class="step-badge">11</div>
-                                <div class="node-label">Bagikan Hasil & Proses AR ke Media Sosial</div>
-                                <div class="node-sublabel">share ke sosial media</div>
-                            </div>
-                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
-                            <div class="node-terminal end" style="font-size:18px;">■</div>
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user"></div>
+                        <div class="cross-link-ad to-user">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">menyoroti komponen</span>
                         </div>
-                        <div class="cross-link"></div>
-                        <div class="step-row-col lane-system">
-                            <div class="note-box-flow">Konten yang dibagikan menjadi referensi baru bagi calon pembeli lain di Stage 1</div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S7</div>
+                                <div class="node-label-ad">Highlight Komponen yang Diperlukan di Step Ini</div>
+                                <div class="node-sublabel-ad">focus AR label on active part</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-end">Selesai</span></div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">8</div>
+                                <div class="node-label-ad">Furnitur Selesai Dirakit</div>
+                                <div class="node-sublabel-ad">perakitan berhasil</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">memicu layar sukses</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S8</div>
+                                <div class="node-label-ad">Tampilkan Layar Sukses & Hasil Akhir 3D Preview</div>
+                                <div class="node-sublabel-ad">completion screen + AR final view</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">9</div>
+                                <div class="node-label-ad">Lihat Layar Sukses & Preview Hasil Akhir 3D</div>
+                                <div class="node-sublabel-ad">membandingkan dengan furnitur yang baru dirakit</div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system"></div>
+                    </div>
+
+                    <div class="section-divider-flow-ad"><span class="section-tag-flow-ad tag-reward">Feedback &
+                            Reward</span></div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">10</div>
+                                <div class="node-label-ad">Beri Rating Pengalaman Penggunaan</div>
+                                <div class="node-sublabel-ad">in-app rating</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                        </div>
+                        <div class="cross-link-ad to-system">
+                            <div class="cross-link-line-ad"></div>
+                            <div class="cross-link-arrowhead-ad"></div>
+                            <span class="cross-link-tag-ad">memicu pencatatan</span>
+                        </div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="node-action-flow-ad system-node-ad">
+                                <div class="step-badge-ad">S9</div>
+                                <div class="node-label-ad">Catat Rating & Berikan Badge Pencapaian</div>
+                                <div class="node-sublabel-ad">achievement badge unlocked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-row-ad">
+                        <div class="step-row-col-ad lane-user">
+                            <div class="node-action-flow-ad user-node-ad">
+                                <div class="step-badge-ad">11</div>
+                                <div class="node-label-ad">Bagikan Hasil & Proses AR ke Media Sosial</div>
+                                <div class="node-sublabel-ad">share ke sosial media</div>
+                            </div>
+                            <div class="flow-arrow-ad">
+                                <div class="flow-arrow-line-ad"></div>
+                                <div class="flow-arrow-head-ad"></div>
+                            </div>
+                            <div class="node-terminal-ad end" style="font-size:18px;">■</div>
+                        </div>
+                        <div class="cross-link-ad"></div>
+                        <div class="step-row-col-ad lane-system">
+                            <div class="note-box-flow-ad">Konten yang dibagikan menjadi referensi baru bagi calon
+                                pembeli lain di Stage 1</div>
                         </div>
                     </div>
 
                 </div>
 
-                <div class="diagram-footer">
-                    <span class="footer-note">Rakitin · AR Assembly Guide · Interaction Flow / Activity Diagram</span>
-                    <span class="footer-note">UI/UX Digital Immersive · 2026</span>
+                <div class="diagram-footer-ad">
+                    <span>Rakitin · AR Assembly Guide · Interaction Flow / Activity Diagram</span>
+                    <span>UI/UX Digital Immersive · 2026</span>
                 </div>
 
             </div>
