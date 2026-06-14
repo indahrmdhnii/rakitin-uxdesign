@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rakitin — Interaction Flow: Activity Diagram Alur Kerja Sistem AR">
+    <title>Rakitin — Interaction Flow</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Turbo Hotwire CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.5/dist/turbo.es2017-umd.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- ===== STICKY NAV ===== -->
+    <nav class="tab-nav">
+        <div class="tab-nav-inner">
+            <a href="index.html" class="tab-nav-brand">
+                <span class="brand-dot"></span>
+                Rakit<em>in</em>
+            </a>
+            <div class="tab-links">
+                <a href="index.html" class="tab-link" id="tabExp">Experience Map</a>
+                <a href="scene-sketch.html" class="tab-link" id="tabSketch">Scene Sketch</a>
+                <a href="storyboard.html" class="tab-link" id="tabStoryboard">Story Board</a>
+                <a href="interaction-flow.html" class="tab-link active" id="tabFlow">Interaction Flow</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container page-container">
+
+        <!-- ===================================================================
+             PART 4 — INTERACTION FLOW (ACTIVITY DIAGRAM)
+        ==================================================================== -->
+        <section id="activity-diagram" class="diagram-section">
+
+            <!-- HERO -->
+            <header class="hero" style="padding-bottom: 24px;">
+                <div class="hero-badge"><span class="dot"></span> System Logic</div>
+                <h1><span class="gradient-text">Interaction Flow</span></h1>
+                <p>Alur kerja logika dan diagram aktivitas (Activity Diagram) yang membagi peran aksi Pengguna dengan
+                    respon otomatis Sistem AR.</p>
+            </header>
+
+            <div class="diagram-header">
+                <div>
+                    <div class="eyebrow">Rakitin · AR App · Interaction Flow</div>
+                    <div class="page-title-ad">Activity <em>Diagram</em></div>
+                </div>
+                <div class="legend-ad">
+                    <div class="legend-item-ad">
+                        <div class="legend-shape user"></div>
+                        <span class="legend-text">Aksi Pengguna</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape system"></div>
+                        <span class="legend-text">Respons Sistem</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape decision"></div>
+                        <span class="legend-text">Keputusan</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape terminal"></div>
+                        <span class="legend-text">Start / End</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagram">
+
+                <!-- LANE HEADERS -->
+                <div class="lane-headers">
+                    <div class="lane-header lane-user">
+                        <div class="lane-dot"></div>
+                        <div class="lane-title">Pengguna</div>
+                    </div>
+                    <div class="lane-header lane-system">
+                        <div class="lane-dot"></div>
+                        <div class="lane-title">Sistem AR</div>
+                    </div>
+                </div>
+
+                <!-- LANE BODY -->
+                <div class="lane-body-flow">
+
+                    <!-- ── INIT ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-init">Inisiasi</span>
+                    </div>
+
+                    <!-- START -->
+                    <div class="terminal-row-flow">
+                        <div class="node-terminal start">▶</div>
+                    </div>
+
+                    <!-- Row: Buka Aplikasi -> memicu -> Load Splash Screen -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">1</div>
+                                <div class="node-label">Buka Aplikasi Rakitin</div>
+                                <div class="node-sublabel">tap ikon di homescreen</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">memicu</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S1</div>
+                                <div class="node-label">Load Splash Screen & Inisiasi AR Engine</div>
+                                <div class="node-sublabel">ARCore / ARKit initialize</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Izinkan Akses Kamera -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">2</div>
+                                <div class="node-label">Izinkan Akses Kamera</div>
+                                <div class="node-sublabel">grant camera permission</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- ── SCAN ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-scan">Scanning & Trigger</span>
+                    </div>
+
+                    <!-- Row: Letakkan Alas Datar -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">3</div>
+                                <div class="node-label">Letakkan Alas Datar Kemasan di Lantai / Meja</div>
+                                <div class="node-sublabel">gambar pada alas menghadap ke atas</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- Row: Arahkan Kamera -> mengarahkan -> Deteksi & Kenali Gambar -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">4</div>
+                                <div class="node-label">Arahkan Kamera ke Gambar pada Alas Datar</div>
+                                <div class="node-sublabel">image target scanning</div>
+                            </div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">mengarahkan</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S2</div>
+                                <div class="node-label">Deteksi & Kenali Gambar (Image Recognition)</div>
+                                <div class="node-sublabel">image tracking aktif</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Decision - Gambar dikenali? -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user"></div>
+                        <div class="cross-link to-user">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">ulangi scan → Langkah 4</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="decision-wrap">
+                                <div class="decision-row">
+                                    <span class="branch-label branch-no">Tidak</span>
+                                    <div class="node-decision"><div class="node-decision-label">Gambar<br>dikenali?</div></div>
+                                    <span class="branch-label branch-yes">Ya</span>
+                                </div>
+                                <div class="decision-note">Tidak → ulangi pemindaian gambar (kembali ke Langkah 4)</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Muat Data Produk -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user"></div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S3</div>
+                                <div class="node-label">Muat Data Produk & Panduan Perakitan</div>
+                                <div class="node-sublabel">fetch assembly guide data</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── AR OVERLAY ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-ar">AR Overlay & Label Komponen</span>
+                    </div>
+
+                    <!-- Row: Tampilkan Label -> menampilkan label -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user"></div>
+                        <div class="cross-link to-user">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">menampilkan label</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S4</div>
+                                <div class="node-label">Tampilkan Label Nama & Identifikasi Komponen via AR Overlay</div>
+                                <div class="node-sublabel">object recognition + label render</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Lihat Label AR + note -> memicu animasi step 1 -> Animasi 3D Step Pertama -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="note-box-flow">Semua komponen telah dikeluarkan dari kemasan & tersebar di sekitar alas</div>
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">5</div>
+                                <div class="node-label">Lihat Label AR yang Muncul di Setiap Komponen</div>
+                                <div class="node-sublabel">nama, nomor & ukuran komponen</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">memicu animasi step 1</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S5</div>
+                                <div class="node-label">Tampilkan Animasi 3D Step Pertama di Atas Alas Datar</div>
+                                <div class="node-sublabel">3D overlay anchor = gambar alas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── NAVIGASI ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-nav">Navigasi Mandiri</span>
+                    </div>
+
+                    <!-- Row: Ikuti Animasi 3D -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">6</div>
+                                <div class="node-label">Ikuti Animasi 3D, Rakit Komponen Sesuai Panduan</div>
+                                <div class="node-sublabel">aksi fisik nyata oleh pengguna</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- Row: Tap Layar -> memicu update tampilan -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">7</div>
+                                <div class="node-label">Tap Layar untuk Lanjut / Kembali ke Step Sebelumnya</div>
+                                <div class="node-sublabel">navigasi mandiri step by step</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">memicu update tampilan</span>
+                        </div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- Row: Decision - Step selesai? -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="decision-wrap">
+                                <div class="decision-row">
+                                    <span class="branch-label branch-no">Tidak</span>
+                                    <div class="node-decision"><div class="node-decision-label">Step<br>selesai?</div></div>
+                                    <span class="branch-label branch-yes">Ya</span>
+                                </div>
+                                <div class="decision-note">Tidak → ulangi Langkah 6–7</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- Row: Decision - Semua step done? -> update animasi -> Update Animasi 3D -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="decision-wrap">
+                                <div class="decision-row">
+                                    <span class="branch-label branch-no">Tidak</span>
+                                    <div class="node-decision"><div class="node-decision-label">Semua<br>step done?</div></div>
+                                    <span class="branch-label branch-yes">Ya</span>
+                                </div>
+                                <div class="decision-note">Tidak → update animasi ke step berikutnya</div>
+                            </div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">update animasi</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S6</div>
+                                <div class="node-label">Update Animasi 3D ke Step Berikutnya</div>
+                                <div class="node-sublabel">re-render overlay di alas datar</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Highlight Komponen -> menyoroti komponen -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user"></div>
+                        <div class="cross-link to-user">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">menyoroti komponen</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S7</div>
+                                <div class="node-label">Highlight Komponen yang Diperlukan di Step Ini</div>
+                                <div class="node-sublabel">focus AR label on active part</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── SELESAI ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-end">Selesai</span>
+                    </div>
+
+                    <!-- Row: Furnitur Selesai -> memicu layar sukses -> Layar Sukses -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">8</div>
+                                <div class="node-label">Furnitur Selesai Dirakit</div>
+                                <div class="node-sublabel">perakitan berhasil</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">memicu layar sukses</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S8</div>
+                                <div class="node-label">Tampilkan Layar Sukses & Hasil Akhir 3D Preview</div>
+                                <div class="node-sublabel">completion screen + AR final view</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Lihat Layar Sukses -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">9</div>
+                                <div class="node-label">Lihat Layar Sukses & Preview Hasil Akhir 3D</div>
+                                <div class="node-sublabel">membandingkan dengan furnitur yang baru dirakit</div>
+                            </div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system"></div>
+                    </div>
+
+                    <!-- ── FEEDBACK & REWARD ── -->
+                    <div class="section-divider-flow">
+                        <span class="section-tag-flow tag-reward">Feedback & Reward</span>
+                    </div>
+
+                    <!-- Row: Beri Rating -> memicu pencatatan -> Catat Rating -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">10</div>
+                                <div class="node-label">Beri Rating Pengalaman Penggunaan</div>
+                                <div class="node-sublabel">in-app rating</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                        </div>
+                        <div class="cross-link to-system">
+                            <div class="cross-link-line"></div>
+                            <div class="cross-link-arrowhead"></div>
+                            <span class="cross-link-tag">memicu pencatatan</span>
+                        </div>
+                        <div class="step-row-col lane-system">
+                            <div class="node-action node-action-flow system-node">
+                                <div class="step-badge">S9</div>
+                                <div class="node-label">Catat Rating & Berikan Badge Pencapaian</div>
+                                <div class="node-sublabel">achievement badge unlocked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Bagikan Hasil + End -->
+                    <div class="step-row">
+                        <div class="step-row-col lane-user">
+                            <div class="node-action node-action-flow user-node">
+                                <div class="step-badge">11</div>
+                                <div class="node-label">Bagikan Hasil & Proses AR ke Media Sosial</div>
+                                <div class="node-sublabel">share ke sosial media</div>
+                            </div>
+                            <div class="flow-arrow"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+                            <div class="node-terminal end" style="font-size:18px;">■</div>
+                        </div>
+                        <div class="cross-link"></div>
+                        <div class="step-row-col lane-system">
+                            <div class="note-box-flow">Konten yang dibagikan menjadi referensi baru bagi calon pembeli lain di Stage 1</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="diagram-footer">
+                    <span class="footer-note">Rakitin · AR Assembly Guide · Interaction Flow / Activity Diagram</span>
+                    <span class="footer-note">UI/UX Digital Immersive · 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="page-footer">
+            <p>Experience Map & Activity Diagram · <span class="highlight">Rakitin</span> · AR Assembly Guide
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

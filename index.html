@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rakitin Experience Map: Perjalanan Merakit Furnitur Flat-Pack dengan AR">
+    <title>Rakitin - Experience Map</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Turbo Hotwire CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.5/dist/turbo.es2017-umd.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- ===== STICKY NAV ===== -->
+    <nav class="tab-nav">
+        <div class="tab-nav-inner">
+            <a href="index.html" class="tab-nav-brand">
+                <span class="brand-dot"></span>
+                Rakit<em>in</em>
+            </a>
+            <div class="tab-links">
+                <a href="index.html" class="tab-link active" id="tabExp">Experience Map</a>
+                <a href="scene-sketch.html" class="tab-link" id="tabSketch">Scene Sketch</a>
+                <a href="storyboard.html" class="tab-link" id="tabStoryboard">Story Board</a>
+                <a href="interaction-flow.html" class="tab-link" id="tabFlow">Interaction Flow</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container page-container">
+
+        <!-- ===================================================================
+             EXPERIENCE MAP (Future State)
+        ==================================================================== -->
+        <section id="experience-map">
+
+            <!-- HERO -->
+            <header class="hero">
+                <div class="hero-badge"><span class="dot"></span> UX Research</div>
+                <h1><span class="gradient-text">Experience Map</span></h1>
+                <p>Future state, pengalaman pengguna setelah menggunakan Rakitin, dari membuka aplikasi hingga furnitur
+                    selesai dirakit dan dibagikan.</p>
+            </header>
+
+            <!-- INFO STRIP -->
+            <div class="exp-info-strip">
+                <div class="exp-info-icon">
+                    <div class="exp-info-icon-dot"></div>
+                </div>
+                <div class="exp-info-text">
+                    Peta ini merepresentasikan <strong>future state</strong> berdasarkan Activity Diagram / Interaction
+                    Flow Rakitin. Stage terakhir, <strong>Feedback &amp; Reward</strong>, menutup pengalaman dengan
+                    momen apresiasi, sekaligus membuka siklus baru: hasil yang dibagikan user menjadi sumber inspirasi
+                    bagi calon pembeli lain di Stage 1.
+                </div>
+            </div>
+
+            <!-- MAIN BOARD -->
+            <div class="exp-board-scroll">
+                <div class="exp-board">
+
+                    <!-- ROW: STAGES -->
+                    <div class="exp-side-label exp-side-stage">
+                        <div class="exp-side-label-text">Stages</div>
+                    </div>
+
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 01</div>
+                        <div class="exp-stage-name">Inisiasi</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 02</div>
+                        <div class="exp-stage-name">Scanning &amp; Trigger</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 03</div>
+                        <div class="exp-stage-name">AR Overlay &amp; Label Komponen</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 04</div>
+                        <div class="exp-stage-name">Navigasi Mandiri</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 05</div>
+                        <div class="exp-stage-name">Selesai</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell is-reward">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 06</div>
+                        <div class="exp-stage-name">Feedback &amp; Reward</div>
+                    </div>
+
+                    <!-- ROW: AKSI PENGGUNA -->
+                    <div class="exp-side-label exp-side-action">
+                        <div class="exp-side-label-text">Aksi Pengguna</div>
+                    </div>
+
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Membuka aplikasi Rakitin, memberikan izin akses kamera</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Meletakkan alas datar kemasan di lantai/meja, mengarahkan kamera ke
+                            gambar pada alas</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Melihat label nama dan identifikasi muncul otomatis di setiap
+                            komponen yang tersebar</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Mengikuti animasi 3D step by step di atas alas datar, mengetuk layar
+                            untuk lanjut/kembali ke step</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Melihat layar sukses dan preview hasil akhir 3D, membandingkan dengan
+                            furnitur yang baru dirakit</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Memberi rating pengalaman, membagikan hasil &amp; proses AR ke media
+                            sosial, menerima badge pencapaian</div>
+                    </div>
+
+                    <!-- ROW: TOUCHPOINTS -->
+                    <div class="exp-side-label exp-side-touch">
+                        <div class="exp-side-label-text">Touchpoints</div>
+                    </div>
+
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Aplikasi mobile</span>
+                            <span class="exp-tp-pill">Kamera smartphone</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Kamera AR</span>
+                            <span class="exp-tp-pill">Alas datar kemasan</span>
+                            <span class="exp-tp-pill">Image recognition</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">AR overlay</span>
+                            <span class="exp-tp-pill">Label digital komponen</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Animasi 3D overlay</span>
+                            <span class="exp-tp-pill">Gesture tap layar</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Completion screen</span>
+                            <span class="exp-tp-pill">AR final preview</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill gold">In-app rating</span>
+                            <span class="exp-tp-pill gold">Share ke sosial media</span>
+                            <span class="exp-tp-pill gold">Badge pencapaian</span>
+                        </div>
+                    </div>
+
+                    <!-- ROW: PIKIRAN & PERASAAN -->
+                    <div class="exp-side-label exp-side-emotion">
+                        <div class="exp-side-label-text">Pikiran &amp; Perasaan</div>
+                    </div>
+
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Penasaran tapi ragu</div>
+                        <div class="exp-cell-text">"Apakah aplikasi ini benar-benar bisa membantu, atau sama saja dengan
+                            panduan biasa?"</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Antusias, sedikit khawatir</div>
+                        <div class="exp-cell-text">"Apakah kameranya bisa langsung kebaca, atau ribet kayak scan QR yang
+                            kadang gagal?"</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Momen "aha!", lega</div>
+                        <div class="exp-cell-text">Pain point terbesar langsung terjawab tanpa harus menebak-nebak
+                            komponen mana yang mana</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Percaya diri meningkat</div>
+                        <div class="exp-cell-text">Merasa mengendalikan kecepatannya sendiri, tidak perlu bongkar ulang
+                            karena tiap step bisa diulang</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Lega, puas, dan bangga</div>
+                        <div class="exp-cell-text">Berhasil merakit sendiri tanpa bantuan orang lain dan tanpa bongkar
+                            ulang</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell is-reward">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label gold">Bangga &amp; termotivasi</div>
+                        <div class="exp-cell-text">"Hasil rakitan ini bagus juga buat di-post, biar temen-temen tahu aku
+                            bisa rakit sendiri"</div>
+                    </div>
+
+                    <!-- ROW: PELUANG PERBAIKAN -->
+                    <div class="exp-side-label exp-side-opp">
+                        <div class="exp-side-label-text">Peluang Perbaikan</div>
+                    </div>
+
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Onboarding singkat tanpa teks panjang, langsung tunjukkan cara kerja
+                            secara visual agar kepercayaan terbentuk sejak awal</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Feedback visual instan (animasi pulsa/highlight) saat gambar berhasil
+                            dikenali, agar user yakin scanning berhasil</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Label kontras dan mudah dibaca dari berbagai sudut kamera, tetap
+                            menempel akurat meski komponen sedikit bergeser</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Highlight otomatis komponen yang dibutuhkan di step aktif, agar user
+                            tidak salah ambil meski animasi berjalan cepat</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Tambahkan elemen pencapaian (ringkasan "berhasil tanpa kesalahan" /
+                            waktu pengerjaan) untuk memperkuat rasa mandiri</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell is-reward">
+                        <div class="exp-opp-item gold">Sediakan template share menarik (before/after AR vs hasil nyata)
+                            sebagai konten organik yang jadi referensi calon pembeli lain</div>
+                    </div>
+
+                    <!-- LOOP NOTE -->
+                    <div class="exp-loop-note">
+                        <div class="exp-loop-note-icon"></div>
+                        <div class="exp-loop-note-text">
+                            <strong>Closing the loop:</strong> Konten yang dibagikan user di Stage 6 (Feedback &amp;
+                            Reward) berpotensi menjadi sumber referensi baru bagi calon pembeli lain di <em>Stage 1,
+                                Mencari Inspirasi</em>, menjadikan experience map ini sebuah siklus berkelanjutan, bukan
+                            sekadar alur linear.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- EMOTION CURVE -->
+            <div class="exp-curve-card">
+                <div class="exp-curve-header">
+                    <div class="exp-curve-title">Emotion Curve, Future State</div>
+                    <div class="exp-curve-legend">
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--decision-accent)"></span>Campuran</div>
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--system-accent)"></span>Positif</div>
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--user-accent)"></span>Reward</div>
+                    </div>
+                </div>
+                <div class="exp-curve-chart">
+                    <svg viewBox="0 0 1000 110" preserveAspectRatio="none">
+                        <line x1="0" y1="55" x2="1000" y2="55" stroke="#DDE1E7" stroke-width="1"
+                            stroke-dasharray="4,4" />
+                        <text x="4" y="14" font-size="9" fill="#8A9BB0" font-family="Poppins, sans-serif">POSITIF</text>
+                        <text x="4" y="102" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">NEGATIF</text>
+
+                        <polyline points="80,32 244,42 408,18 572,15 736,18 900,6" fill="none" stroke="#2D7D52"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+
+                        <polygon points="80,32 244,42 408,18 572,15 736,18 900,6 900,110 80,110" fill="#EEF7F2" />
+
+                        <g stroke="#EEF0F3" stroke-width="1">
+                            <line x1="80" y1="0" x2="80" y2="110" />
+                            <line x1="244" y1="0" x2="244" y2="110" />
+                            <line x1="408" y1="0" x2="408" y2="110" />
+                            <line x1="572" y1="0" x2="572" y2="110" />
+                            <line x1="736" y1="0" x2="736" y2="110" />
+                            <line x1="900" y1="0" x2="900" y2="110" />
+                        </g>
+
+                        <circle cx="80" cy="32" r="6" fill="#C4B49A" />
+                        <circle cx="244" cy="42" r="6" fill="#C4B49A" />
+                        <circle cx="408" cy="18" r="6" fill="#8DC4A8" />
+                        <circle cx="572" cy="15" r="6" fill="#8DC4A8" />
+                        <circle cx="736" cy="18" r="6" fill="#8DC4A8" />
+                        <circle cx="900" cy="6" r="6" fill="#B0C4DE" />
+
+                        <text x="80" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 1</text>
+                        <text x="244" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 2</text>
+                        <text x="408" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 3</text>
+                        <text x="572" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 4</text>
+                        <text x="736" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 5</text>
+                        <text x="900" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 6</text>
+                    </svg>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="page-footer">
+            <p>Experience Map &middot; <span class="highlight">Rakitin</span> &middot; AR Assembly Guide
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Rakitin — Experience Map & Activity Diagram: Perjalanan Merakit Furnitur Flat-Pack dengan AR">
+    <title>Rakitin — Experience Map & Activity Diagram</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================================
+           RAKITIN DESIGN SYSTEM — Color Palette Rules
+           Background:    #F4F5F7 (page), #FFFFFF (card), #F8F9FA (header)
+           Border:        #DDE1E7 (main), #BCC4CC (divider)
+           User lane:     fill #EEF3FA, border #B0C4DE, accent #4A6FA5, text #1C3D6B
+           System lane:   fill #EEF7F2, border #8DC4A8, accent #2D7D52, text #1A4D32
+           Decision:      fill #F5F0E8, border #C4B49A, accent #7A6C55, text #5C4A2A
+           Terminal:      start #2C3E50, end #2D7D52
+           Text:          heading #1C2B3A, body #4A5568, muted #8A9BB0
+        ============================================================ */
+
+        /* ========== RESET & BASE ========== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Backgrounds */
+            --bg-page: #F4F5F7;
+            --bg-card: #FFFFFF;
+            --bg-header: #F8F9FA;
+
+            /* Borders */
+            --border-main: #DDE1E7;
+            --border-divider: #BCC4CC;
+
+            /* User lane (biru slate) */
+            --user-fill: #EEF3FA;
+            --user-border: #B0C4DE;
+            --user-accent: #4A6FA5;
+            --user-text: #1C3D6B;
+
+            /* System lane (hijau sage) */
+            --system-fill: #EEF7F2;
+            --system-border: #8DC4A8;
+            --system-accent: #2D7D52;
+            --system-text: #1A4D32;
+
+            /* Decision (warm taupe) */
+            --decision-fill: #F5F0E8;
+            --decision-border: #C4B49A;
+            --decision-accent: #7A6C55;
+            --decision-text: #5C4A2A;
+
+            /* Terminal */
+            --terminal-start: #2C3E50;
+            --terminal-end: #2D7D52;
+
+            /* Text */
+            --text-heading: #1C2B3A;
+            --text-body: #4A5568;
+            --text-muted: #8A9BB0;
+
+            /* Emotion colors (adapted to palette) */
+            --emotion-positive: #2D7D52;
+            --emotion-cautious: #4A6FA5;
+            --emotion-mixed: #C4993A;
+            --emotion-negative: #C0392B;
+            --emotion-relief: #7A6C55;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.06);
+
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-heading);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========== SUBTLE BACKGROUND PATTERN ========== */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-pattern .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            animation: blobFloat 25s ease-in-out infinite;
+        }
+
+        .bg-pattern .blob:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--user-accent);
+            top: -8%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .bg-pattern .blob:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--system-accent);
+            top: 40%;
+            right: -8%;
+            animation-delay: -8s;
+        }
+
+        .bg-pattern .blob:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--decision-accent);
+            bottom: -5%;
+            left: 30%;
+            animation-delay: -16s;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -20px) scale(1.04);
+            }
+
+            66% {
+                transform: translate(-15px, 15px) scale(0.96);
+            }
+        }
+
+        /* ========== LAYOUT ========== */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== NAVIGATION TAB BAR ========== */
+        .tab-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(248, 249, 250, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-main);
+            padding: 0 24px;
+        }
+
+        .tab-nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+
+        .tab-nav-brand {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-nav-brand em {
+            font-style: normal;
+            color: var(--system-accent);
+        }
+
+        .tab-nav-brand .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--system-accent);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        .tab-links {
+            display: flex;
+            gap: 4px;
+        }
+
+        .tab-link {
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .tab-link:hover {
+            color: var(--text-heading);
+            background: rgba(74, 111, 165, 0.06);
+        }
+
+        .tab-link.active {
+            color: var(--user-accent);
+            background: var(--user-fill);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ========== HERO / PAGE HEADER ========== */
+        .hero {
+            padding: 56px 0 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            background: var(--user-fill);
+            border: 1px solid var(--user-border);
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--user-accent);
+            margin-bottom: 20px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--user-accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--text-heading);
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--user-accent) 0%, var(--system-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: var(--text-body);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== SECTION DIVIDER ========== */
+        .page-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 64px 0 48px;
+        }
+
+        .page-divider::before,
+        .page-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-main);
+        }
+
+        .page-divider .divider-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            white-space: nowrap;
+            padding: 6px 16px;
+            background: var(--bg-header);
+            border: 1px solid var(--border-main);
+            border-radius: 100px;
+        }
+
+        /* ========== SECTION TITLES ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+            color: var(--text-heading);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ========== PERSONA CARD ========== */
+        .persona-section {
+            margin-bottom: 48px;
+        }
+
+        .persona-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-main);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 36px;
+            box-shadow: var(--shadow-lg);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .persona-card:hover {
+            border-color: var(--user-border);
+            box-shadow: 0 8px 40px rgba(74, 111, 165, 0.08);
+        }
+
+        .persona-avatar-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .persona-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--user-accent), var(--system-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 6px 24px rgba(74, 111, 165, 0.2);
+            position: relative;
+        }
+
+        .persona-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(74, 111, 165, 0.2);
+            animation: avatarRing 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarRing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: 0.15;
+            }
+        }
+
+        .persona-name {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-heading);
+        }
+
+        .persona-role {
+            font-size: 12px;
+            color: var(--text-body);
+            text-align: center;
+            padding: 4px 14px;
+            background: var(--bg-header);
+            border-radius: 100px;
+            border: 1px solid var(--border-main);
+        }
+
+        .persona-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .persona-detail-block {
+            padding: 18px;
+            background: var(--bg-header);
+            border: 1px solid var(--border-main);
+            border-radius: var(--radius-md);
+            transition: all 0.3s;
+        }
+
+        .persona-detail-block:hover {
+            border-color: var(--user-border);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .persona-detail-block h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .persona-detail-block h4 .icon {
+            font-size: 14px;
+        }
+
+        .persona-detail-block ul {
+            list-style: none;
+        }
+
+        .persona-detail-block ul li {
+            font-size: 12.5px;
+            color: var(--text-body);
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .persona-detail-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .goals-block ul li::before {
+            background: var(--system-accent);
+        }
+
+        .needs-block ul li::before {
+            background: var(--user-accent);
+        }
+
+        .frustrations-block ul li::before {
+            background: var(--emotion-negative);
+        }
+
+        .behavior-block ul li::before {
+            background: var(--decision-accent);
+        }
+
+        /* ========== EXPERIENCE MAP BOARD (Future State) ========== */
+        .exp-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 1.6rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .exp-eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--user-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-page-title {
+            font-size: clamp(26px, 4.5vw, 42px);
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .exp-page-title em {
+            font-style: normal;
+            color: var(--system-accent);
+        }
+
+        .exp-header-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 340px;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Nav pills */
+        .exp-nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .exp-nav-pill {
+            font-size: 10.5px;
+            font-weight: 500;
+            padding: 0.4rem 1rem;
+            border-radius: 99px;
+            border: 1px solid var(--border-main);
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .exp-nav-pill.active {
+            background: var(--user-accent);
+            border-color: var(--user-accent);
+            color: #fff;
+        }
+
+        /* Info strip */
+        .exp-info-strip {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-main);
+            border-radius: var(--radius-lg);
+            padding: 1.2rem 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .exp-info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--system-fill);
+            border: 1px solid var(--system-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .exp-info-icon-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--system-accent);
+            border-top-color: transparent;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .exp-info-text {
+            font-size: 12px;
+            color: var(--text-body);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .exp-info-text strong {
+            color: var(--system-accent);
+            font-weight: 600;
+        }
+
+        /* Board */
+        .exp-board-scroll {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1.5px solid var(--border-main);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .exp-board {
+            display: grid;
+            grid-template-columns: 130px repeat(6, minmax(205px, 1fr));
+            min-width: 1400px;
+        }
+
+        /* Side labels */
+        .exp-side-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.5rem;
+            border-right: 1.5px solid var(--border-main);
+            border-bottom: 1px solid var(--border-main);
+        }
+
+        .exp-side-label-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .exp-side-stage .exp-side-label-text {
+            color: var(--user-accent);
+        }
+
+        .exp-side-action .exp-side-label-text {
+            color: var(--text-muted);
+        }
+
+        .exp-side-touch .exp-side-label-text {
+            color: var(--user-accent);
+        }
+
+        .exp-side-emotion .exp-side-label-text {
+            color: var(--decision-accent);
+        }
+
+        .exp-side-opp .exp-side-label-text {
+            color: var(--system-accent);
+        }
+
+        .exp-side-stage {
+            background: var(--user-fill);
+        }
+
+        .exp-side-opp {
+            background: var(--system-fill);
+        }
+
+        /* Cell */
+        .exp-cell {
+            padding: 1.1rem 1.3rem;
+            border-right: 1px solid var(--border-main);
+            border-bottom: 1px solid var(--border-main);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            transition: background 0.2s;
+        }
+
+        .exp-board>div:nth-child(7n) {
+            border-right: none;
+        }
+
+        /* Stage header cell */
+        .exp-stage-cell {
+            background: var(--user-fill);
+            gap: 0.5rem;
+        }
+
+        .exp-stage-cell.is-reward {
+            background: var(--decision-fill);
+        }
+
+        .exp-stage-num {
+            font-size: 10px;
+            color: var(--user-accent);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        .is-reward .exp-stage-num {
+            color: var(--decision-accent);
+        }
+
+        .exp-stage-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .exp-stage-marker {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: var(--user-accent);
+        }
+
+        .is-reward .exp-stage-marker {
+            background: var(--decision-accent);
+        }
+
+        /* Cell text */
+        .exp-cell-text {
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: var(--text-body);
+            font-weight: 300;
+        }
+
+        /* Touchpoint pills */
+        .exp-tp-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .exp-tp-pill {
+            font-size: 9.5px;
+            font-weight: 500;
+            padding: 0.18rem 0.55rem;
+            border-radius: 99px;
+            background: var(--user-fill);
+            color: var(--user-accent);
+            border: 1px solid var(--user-border);
+            white-space: nowrap;
+        }
+
+        .exp-tp-pill.gold {
+            background: var(--decision-fill);
+            color: var(--decision-accent);
+            border-color: var(--decision-border);
+        }
+
+        /* Emotion cell */
+        .exp-emotion-cell {
+            background: var(--decision-fill);
+        }
+
+        .exp-emotion-cell.is-reward {
+            background: var(--system-fill);
+        }
+
+        .exp-emotion-marker {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--decision-border);
+            border: 2px solid var(--decision-accent);
+        }
+
+        .exp-emotion-cell.is-reward .exp-emotion-marker {
+            background: var(--system-border);
+            border-color: var(--system-accent);
+        }
+
+        .exp-emotion-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--decision-accent);
+            margin-bottom: 0.1rem;
+        }
+
+        .exp-emotion-label.gold {
+            color: var(--system-accent);
+        }
+
+        /* Opportunity cell */
+        .exp-opp-cell {
+            background: var(--system-fill);
+        }
+
+        .exp-opp-cell.is-reward {
+            background: var(--decision-fill);
+        }
+
+        .exp-opp-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: var(--system-text);
+            font-weight: 300;
+        }
+
+        .exp-opp-item::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--system-accent);
+        }
+
+        .exp-opp-item.gold::before {
+            background: var(--decision-accent);
+        }
+
+        .exp-opp-item.gold {
+            color: var(--decision-text);
+        }
+
+        /* Loop note */
+        .exp-loop-note {
+            grid-column: 1 / -1;
+            padding: 0.9rem 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: var(--decision-fill);
+            border-top: 1px dashed var(--decision-border);
+        }
+
+        .exp-loop-note-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--decision-accent);
+            border-right-color: transparent;
+            flex-shrink: 0;
+            animation: spin 2s linear infinite;
+        }
+
+        .exp-loop-note-text {
+            font-size: 11px;
+            color: var(--text-body);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .exp-loop-note-text strong {
+            color: var(--decision-accent);
+            font-weight: 600;
+        }
+
+        .exp-loop-note-text em {
+            font-style: normal;
+            color: var(--system-accent);
+            font-weight: 500;
+        }
+
+        /* Emotion Curve Card */
+        .exp-curve-card {
+            margin-top: 1.5rem;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-main);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .exp-curve-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .exp-curve-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.01em;
+        }
+
+        .exp-curve-legend {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .exp-cl-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .exp-cl-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .exp-curve-chart svg {
+            width: 100%;
+            height: 110px;
+            overflow: visible;
+        }
+
+
+        /* ==============================================================
+           PART 2 — ACTIVITY DIAGRAM (Swimlane)
+        ============================================================== */
+        .diagram-section {
+            margin-bottom: 48px;
+        }
+
+        /* Diagram header above the swimlane */
+        .diagram-header {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .diagram-header .eyebrow {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--user-accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .diagram-header .page-title-ad {
+            font-size: clamp(22px, 3.5vw, 32px);
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .diagram-header .page-title-ad em {
+            font-style: normal;
+            color: var(--system-accent);
+        }
+
+        .legend-ad {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: flex-end;
+        }
+
+        .legend-item-ad {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-shape {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .legend-shape.user {
+            background: var(--user-accent);
+            border-radius: 99px;
+            height: 10px;
+        }
+
+        .legend-shape.system {
+            background: var(--system-accent);
+            border-radius: 3px;
+        }
+
+        .legend-shape.decision {
+            background: var(--decision-accent);
+            transform: rotate(45deg);
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .legend-shape.terminal {
+            background: var(--terminal-start);
+            border-radius: 99px;
+            height: 10px;
+        }
+
+        .legend-text {
+            font-size: 10px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Swimlane container */
+        .diagram {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1.5px solid var(--border-main);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Lane headers */
+        .lane-headers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1.5px solid var(--border-main);
+            background: var(--bg-header);
+        }
+
+        .lane-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .lane-header:first-child {
+            border-right: 1.5px solid var(--border-main);
+        }
+
+        .lane-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .lane-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .lane-user .lane-dot {
+            background: var(--user-accent);
+        }
+
+        .lane-user .lane-title {
+            color: var(--user-accent);
+        }
+
+        .lane-system .lane-dot {
+            background: var(--system-accent);
+        }
+
+        .lane-system .lane-title {
+            color: var(--system-accent);
+        }
+
+        /* Lane body */
+        .lane-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        .lane-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1.5px;
+            background: var(--border-main);
+            z-index: 0;
+        }
+
+        .lane-col {
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Nodes */
+        .node-terminal {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .node-terminal.start {
+            background: var(--terminal-start);
+            box-shadow: 0 0 16px rgba(44, 62, 80, 0.15);
+            margin-top: 2rem;
+            color: white;
+        }
+
+        .node-terminal.end {
+            background: var(--terminal-end);
+            box-shadow: 0 0 16px rgba(45, 125, 82, 0.2);
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        /* Action node */
+        .node-action {
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-size: 11.5px;
+            line-height: 1.45;
+            font-weight: 400;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 220px;
+        }
+
+        .node-action.user-node {
+            background: var(--user-fill);
+            border: 1.5px solid var(--user-border);
+            color: var(--user-text);
+        }
+
+        .node-action.system-node {
+            background: var(--system-fill);
+            border: 1.5px solid var(--system-border);
+            color: var(--system-text);
+        }
+
+        .node-action .node-icon {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .node-action .node-label {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .node-action .node-sublabel {
+            font-size: 9.5px;
+            opacity: 0.55;
+            margin-top: 0.2rem;
+            line-height: 1.3;
+        }
+
+        /* Decision node (diamond) */
+        .node-decision-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .node-decision {
+            width: 68px;
+            height: 68px;
+            background: var(--decision-fill);
+            border: 1.5px solid var(--decision-border);
+            transform: rotate(45deg);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .node-decision-label {
+            transform: rotate(-45deg);
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--decision-text);
+            text-align: center;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .decision-branches {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            margin-top: 0.5rem;
+        }
+
+        .branch-label {
+            font-size: 9px;
+            font-weight: 500;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+        }
+
+        .branch-yes {
+            background: var(--system-fill);
+            color: var(--system-text);
+        }
+
+        .branch-no {
+            background: #FEF3EC;
+            color: #7A3B1A;
+        }
+
+        /* Arrows */
+        .arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .arrow-line {
+            width: 1.5px;
+            background: var(--border-divider);
+        }
+
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 7px solid var(--border-divider);
+        }
+
+        .arrow-label {
+            font-size: 8.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Spacers */
+        .spacer {
+            height: 1.2rem;
+        }
+
+        .spacer-sm {
+            height: 0.7rem;
+        }
+
+        /* Step badge */
+        .step-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-node .step-badge {
+            background: var(--user-accent);
+            color: #fff;
+        }
+
+        .system-node .step-badge {
+            background: var(--system-accent);
+            color: #fff;
+        }
+
+        /* Section tags in diagram */
+        .section-tag-ad {
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tag-init {
+            background: #EAEDF0;
+            color: var(--text-body);
+        }
+
+        .tag-scan {
+            background: var(--user-fill);
+            color: var(--user-text);
+        }
+
+        .tag-ar {
+            background: var(--system-fill);
+            color: var(--system-text);
+        }
+
+        .tag-nav {
+            background: var(--decision-fill);
+            color: var(--decision-text);
+        }
+
+        .tag-end {
+            background: #EAEDF0;
+            color: var(--terminal-start);
+        }
+
+        /* Section divider in diagram */
+        .section-divider-ad {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 0 0.4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Note box */
+        .note-box {
+            background: var(--bg-header);
+            border: 1px dashed var(--border-divider);
+            border-radius: 6px;
+            padding: 0.5rem 0.8rem;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            text-align: center;
+            max-width: 200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Diagram footer */
+        .diagram-footer {
+            border-top: 1px solid var(--border-main);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-header);
+        }
+
+        .footer-note {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        /* ========== GLOBAL FOOTER ========== */
+        .page-footer {
+            text-align: center;
+            padding: 36px 0;
+            border-top: 1px solid var(--border-main);
+            margin-top: 24px;
+        }
+
+        .page-footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .page-footer .highlight {
+            color: var(--user-accent);
+            font-weight: 600;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .persona-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+
+            .persona-avatar-area {
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .persona-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 24px;
+            }
+
+            .persona-details {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-grid-exp {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-card-exp {
+                grid-template-columns: 48px 1fr;
+            }
+
+            .stage-number-exp {
+                width: 34px;
+                height: 34px;
+                font-size: 13px;
+            }
+
+            .journey-timeline::before {
+                left: 22px;
+            }
+
+            .curve-labels {
+                padding: 0 10px;
+            }
+
+            .curve-label {
+                font-size: 9px;
+                max-width: 72px;
+            }
+
+            .tab-nav-brand {
+                font-size: 14px;
+            }
+
+            .tab-links {
+                gap: 2px;
+            }
+
+            .tab-link {
+                padding: 6px 10px;
+                font-size: 10px;
+            }
+
+            .diagram-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .legend-ad {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 0 28px;
+            }
+
+            .stage-content-exp {
+                padding: 18px;
+            }
+
+            .stage-header-exp {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tab-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- ===== STICKY NAV ===== -->
+    <nav class="tab-nav">
+        <div class="tab-nav-inner">
+            <div class="tab-nav-brand">
+                <span class="brand-dot"></span>
+                Rakit<em>in</em>
+            </div>
+            <div class="tab-links">
+                <a href="#experience-map" class="tab-link active" id="tabExp">Experience Map</a>
+                <a href="#activity-diagram" class="tab-link" id="tabAct">Activity Diagram</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ===================================================================
+             PART 1 — EXPERIENCE MAP
+        ==================================================================== -->
+        <section id="experience-map">
+
+            <!-- HERO -->
+            <header class="hero">
+                <div class="hero-badge"><span class="dot"></span> UX Research</div>
+                <h1><span class="gradient-text">Experience Map</span></h1>
+                <p>Future state — pengalaman pengguna setelah menggunakan Rakitin, dari membuka aplikasi hingga furnitur
+                    selesai dirakit dan dibagikan.</p>
+            </header>
+
+            <!-- HEADER -->
+            <div class="exp-header">
+                <div>
+                    <div class="exp-eyebrow">UX Research · Rakitin</div>
+                    <div class="exp-page-title">Experience <em>Map</em></div>
+                </div>
+                <div class="exp-header-sub">
+                    Future state, menggambarkan bagaimana pengalaman pengguna berubah setelah menggunakan aplikasi
+                    Rakitin, dari membuka aplikasi hingga furnitur selesai dirakit dan dibagikan kembali.
+                </div>
+            </div>
+
+            <!-- NAV PILLS -->
+            <div class="exp-nav-pills">
+                <div class="exp-nav-pill active">Experience Map</div>
+                <div class="exp-nav-pill">Scene Sketch</div>
+                <div class="exp-nav-pill">Story Board</div>
+                <div class="exp-nav-pill">Interaction Flow</div>
+            </div>
+
+            <!-- INFO STRIP -->
+            <div class="exp-info-strip">
+                <div class="exp-info-icon">
+                    <div class="exp-info-icon-dot"></div>
+                </div>
+                <div class="exp-info-text">
+                    Peta ini merepresentasikan <strong>future state</strong> berdasarkan Activity Diagram / Interaction
+                    Flow Rakitin. Stage terakhir, <strong>Feedback & Reward</strong>, menutup pengalaman dengan momen
+                    apresiasi, sekaligus membuka siklus baru: hasil yang dibagikan user menjadi sumber inspirasi bagi
+                    calon pembeli lain di Stage 1.
+                </div>
+            </div>
+
+            <!-- MAIN BOARD -->
+            <div class="exp-board-scroll">
+                <div class="exp-board">
+
+                    <!-- ROW: STAGES -->
+                    <div class="exp-side-label exp-side-stage">
+                        <div class="exp-side-label-text">Stages</div>
+                    </div>
+
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 01</div>
+                        <div class="exp-stage-name">Inisiasi</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 02</div>
+                        <div class="exp-stage-name">Scanning & Trigger</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 03</div>
+                        <div class="exp-stage-name">AR Overlay & Label Komponen</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 04</div>
+                        <div class="exp-stage-name">Navigasi Mandiri</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 05</div>
+                        <div class="exp-stage-name">Selesai</div>
+                    </div>
+                    <div class="exp-cell exp-stage-cell is-reward">
+                        <div class="exp-stage-marker"></div>
+                        <div class="exp-stage-num">STAGE 06</div>
+                        <div class="exp-stage-name">Feedback & Reward</div>
+                    </div>
+
+                    <!-- ROW: AKSI PENGGUNA -->
+                    <div class="exp-side-label exp-side-action">
+                        <div class="exp-side-label-text">Aksi Pengguna</div>
+                    </div>
+
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Membuka aplikasi Rakitin, memberikan izin akses kamera</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Meletakkan alas datar kemasan di lantai/meja, mengarahkan kamera ke
+                            gambar pada alas</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Melihat label nama dan identifikasi muncul otomatis di setiap
+                            komponen yang tersebar</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Mengikuti animasi 3D step by step di atas alas datar, mengetuk layar
+                            untuk lanjut/kembali ke step</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Melihat layar sukses dan preview hasil akhir 3D, membandingkan dengan
+                            furnitur yang baru dirakit</div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-cell-text">Memberi rating pengalaman, membagikan hasil & proses AR ke media
+                            sosial, menerima badge pencapaian</div>
+                    </div>
+
+                    <!-- ROW: TOUCHPOINTS -->
+                    <div class="exp-side-label exp-side-touch">
+                        <div class="exp-side-label-text">Touchpoints</div>
+                    </div>
+
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Aplikasi mobile</span>
+                            <span class="exp-tp-pill">Kamera smartphone</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Kamera AR</span>
+                            <span class="exp-tp-pill">Alas datar kemasan</span>
+                            <span class="exp-tp-pill">Image recognition</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">AR overlay</span>
+                            <span class="exp-tp-pill">Label digital komponen</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Animasi 3D overlay</span>
+                            <span class="exp-tp-pill">Gesture tap layar</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill">Completion screen</span>
+                            <span class="exp-tp-pill">AR final preview</span>
+                        </div>
+                    </div>
+                    <div class="exp-cell">
+                        <div class="exp-tp-pills">
+                            <span class="exp-tp-pill gold">In-app rating</span>
+                            <span class="exp-tp-pill gold">Share ke sosial media</span>
+                            <span class="exp-tp-pill gold">Badge pencapaian</span>
+                        </div>
+                    </div>
+
+                    <!-- ROW: PIKIRAN & PERASAAN -->
+                    <div class="exp-side-label exp-side-emotion">
+                        <div class="exp-side-label-text">Pikiran & Perasaan</div>
+                    </div>
+
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Penasaran tapi ragu</div>
+                        <div class="exp-cell-text">"Apakah aplikasi ini benar-benar bisa membantu, atau sama saja dengan
+                            panduan biasa?"</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Antusias, sedikit khawatir</div>
+                        <div class="exp-cell-text">"Apakah kameranya bisa langsung kebaca, atau ribet kayak scan QR yang
+                            kadang gagal?"</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Momen "aha!", lega</div>
+                        <div class="exp-cell-text">Pain point terbesar langsung terjawab tanpa harus menebak-nebak
+                            komponen mana yang mana</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Percaya diri meningkat</div>
+                        <div class="exp-cell-text">Merasa mengendalikan kecepatannya sendiri, tidak perlu bongkar ulang
+                            karena tiap step bisa diulang</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label">Lega, puas, dan bangga</div>
+                        <div class="exp-cell-text">Berhasil merakit sendiri tanpa bantuan orang lain dan tanpa bongkar
+                            ulang</div>
+                    </div>
+                    <div class="exp-cell exp-emotion-cell is-reward">
+                        <div class="exp-emotion-marker"></div>
+                        <div class="exp-emotion-label gold">Bangga & termotivasi</div>
+                        <div class="exp-cell-text">"Hasil rakitan ini bagus juga buat di-post, biar temen-temen tahu aku
+                            bisa rakit sendiri"</div>
+                    </div>
+
+                    <!-- ROW: PELUANG PERBAIKAN -->
+                    <div class="exp-side-label exp-side-opp">
+                        <div class="exp-side-label-text">Peluang Perbaikan</div>
+                    </div>
+
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Onboarding singkat tanpa teks panjang, langsung tunjukkan cara kerja
+                            secara visual agar kepercayaan terbentuk sejak awal</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Feedback visual instan (animasi pulsa/highlight) saat gambar berhasil
+                            dikenali, agar user yakin scanning berhasil</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Label kontras dan mudah dibaca dari berbagai sudut kamera, tetap
+                            menempel akurat meski komponen sedikit bergeser</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Highlight otomatis komponen yang dibutuhkan di step aktif, agar user
+                            tidak salah ambil meski animasi berjalan cepat</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell">
+                        <div class="exp-opp-item">Tambahkan elemen pencapaian (ringkasan "berhasil tanpa kesalahan" /
+                            waktu pengerjaan) untuk memperkuat rasa mandiri</div>
+                    </div>
+                    <div class="exp-cell exp-opp-cell is-reward">
+                        <div class="exp-opp-item gold">Sediakan template share menarik (before/after AR vs hasil nyata)
+                            sebagai konten organik yang jadi referensi calon pembeli lain</div>
+                    </div>
+
+                    <!-- LOOP NOTE -->
+                    <div class="exp-loop-note">
+                        <div class="exp-loop-note-icon"></div>
+                        <div class="exp-loop-note-text">
+                            <strong>Closing the loop:</strong> Konten yang dibagikan user di Stage 6 (Feedback & Reward)
+                            berpotensi menjadi sumber referensi baru bagi calon pembeli lain di <em>Stage 1, Mencari
+                                Inspirasi</em>, menjadikan experience map ini sebuah siklus berkelanjutan, bukan sekadar
+                            alur linear.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- EMOTION CURVE -->
+            <div class="exp-curve-card">
+                <div class="exp-curve-header">
+                    <div class="exp-curve-title">Emotion Curve, Future State</div>
+                    <div class="exp-curve-legend">
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--decision-accent)"></span>Campuran</div>
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--system-accent)"></span>Positif</div>
+                        <div class="exp-cl-item"><span class="exp-cl-dot"
+                                style="background:var(--user-accent)"></span>Reward</div>
+                    </div>
+                </div>
+                <div class="exp-curve-chart">
+                    <svg viewBox="0 0 1000 110" preserveAspectRatio="none">
+                        <line x1="0" y1="55" x2="1000" y2="55" stroke="#DDE1E7" stroke-width="1"
+                            stroke-dasharray="4,4" />
+                        <text x="4" y="14" font-size="9" fill="#8A9BB0" font-family="Poppins, sans-serif">POSITIF</text>
+                        <text x="4" y="102" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">NEGATIF</text>
+
+                        <!-- emotion curve: 6 points, ending on a high (reward) -->
+                        <polyline points="80,32 244,42 408,18 572,15 736,18 900,6" fill="none" stroke="#2D7D52"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+
+                        <polygon points="80,32 244,42 408,18 572,15 736,18 900,6 900,110 80,110" fill="#EEF7F2" />
+
+                        <g stroke="#EEF0F3" stroke-width="1">
+                            <line x1="80" y1="0" x2="80" y2="110" />
+                            <line x1="244" y1="0" x2="244" y2="110" />
+                            <line x1="408" y1="0" x2="408" y2="110" />
+                            <line x1="572" y1="0" x2="572" y2="110" />
+                            <line x1="736" y1="0" x2="736" y2="110" />
+                            <line x1="900" y1="0" x2="900" y2="110" />
+                        </g>
+
+                        <circle cx="80" cy="32" r="6" fill="#C4B49A" />
+                        <circle cx="244" cy="42" r="6" fill="#C4B49A" />
+                        <circle cx="408" cy="18" r="6" fill="#8DC4A8" />
+                        <circle cx="572" cy="15" r="6" fill="#8DC4A8" />
+                        <circle cx="736" cy="18" r="6" fill="#8DC4A8" />
+                        <circle cx="900" cy="6" r="6" fill="#B0C4DE" />
+
+                        <text x="80" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 1</text>
+                        <text x="244" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 2</text>
+                        <text x="408" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 3</text>
+                        <text x="572" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 4</text>
+                        <text x="736" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 5</text>
+                        <text x="900" y="105" text-anchor="middle" font-size="9" fill="#8A9BB0"
+                            font-family="Poppins, sans-serif">Stage 6</text>
+                    </svg>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== PAGE DIVIDER ===== -->
+        <div class="page-divider">
+            <span class="divider-label">Activity Diagram</span>
+        </div>
+
+        <!-- ===================================================================
+             PART 2 — ACTIVITY DIAGRAM
+        ==================================================================== -->
+        <section id="activity-diagram" class="diagram-section">
+
+            <div class="diagram-header">
+                <div>
+                    <div class="eyebrow">Rakitin · AR App · Interaction Flow</div>
+                    <div class="page-title-ad">Activity <em>Diagram</em></div>
+                </div>
+                <div class="legend-ad">
+                    <div class="legend-item-ad">
+                        <div class="legend-shape user"></div>
+                        <span class="legend-text">Aksi Pengguna</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape system"></div>
+                        <span class="legend-text">Respons Sistem</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape decision"></div>
+                        <span class="legend-text">Keputusan</span>
+                    </div>
+                    <div class="legend-item-ad">
+                        <div class="legend-shape terminal"></div>
+                        <span class="legend-text">Start / End</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagram">
+
+                <!-- LANE HEADERS -->
+                <div class="lane-headers">
+                    <div class="lane-header lane-user">
+                        <div class="lane-dot"></div>
+                        <div class="lane-title">Pengguna</div>
+                    </div>
+                    <div class="lane-header lane-system">
+                        <div class="lane-dot"></div>
+                        <div class="lane-title">Sistem AR</div>
+                    </div>
+                </div>
+
+                <!-- LANE BODY -->
+                <div class="lane-body">
+
+                    <!-- ── INIT ── -->
+                    <div class="section-divider-ad">
+                        <span class="section-tag-ad tag-init">INISIASI</span>
+                    </div>
+
+                    <!-- START -->
+                    <div class="lane-col" style="padding-top:0">
+                        <div class="node-terminal start">▶</div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">1</div>
+                            <div class="node-label">Buka Aplikasi Rakitin</div>
+                            <div class="node-sublabel">tap ikon di homescreen</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">2</div>
+                            <div class="node-label">Izinkan Akses Kamera</div>
+                            <div class="node-sublabel">grant camera permission</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <div class="lane-col" style="padding-top:0">
+                        <div style="height:44px; margin-top:2rem;"></div>
+                        <div style="height:16px;"></div>
+                        <div style="height:8px;"></div>
+                        <div style="height: 62px;"></div>
+                        <div style="height:16px;"></div>
+                        <div style="height:8px;"></div>
+                        <div class="node-action system-node" style="position:relative; margin-top: 2px;">
+                            <div class="step-badge">S1</div>
+                            <div class="node-label">Load Splash Screen & Inisiasi AR Engine</div>
+                            <div class="node-sublabel">ARCore / ARKit initialize</div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <!-- ── SCAN ── -->
+                    <div class="section-divider-ad">
+                        <span class="section-tag-ad tag-scan">SCANNING & TRIGGER</span>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">3</div>
+                            <div class="node-label">Letakkan Alas Datar Kemasan di Lantai / Meja</div>
+                            <div class="node-sublabel">gambar pada alas menghadap ke atas</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">4</div>
+                            <div class="node-label">Arahkan Kamera ke Gambar pada Alas Datar</div>
+                            <div class="node-sublabel">image target scanning</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="spacer" style="height: 3.5rem;"></div>
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S2</div>
+                            <div class="node-label">Deteksi & Kenali Gambar (Image Recognition)</div>
+                            <div class="node-sublabel">image tracking aktif</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <!-- DECISION -->
+                        <div class="node-decision-wrap">
+                            <div class="node-decision">
+                                <div class="node-decision-label">Gambar<br>dikenali?</div>
+                            </div>
+                            <div class="decision-branches">
+                                <span class="branch-label branch-no">Tidak → retry</span>
+                                <span class="branch-label branch-yes">Ya ↓</span>
+                            </div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S3</div>
+                            <div class="node-label">Muat Data Produk & Panduan Perakitan</div>
+                            <div class="node-sublabel">fetch assembly guide data</div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <!-- ── AR OVERLAY ── -->
+                    <div class="section-divider-ad">
+                        <span class="section-tag-ad tag-ar">AR OVERLAY & LABEL KOMPONEN</span>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="spacer" style="height:1rem"></div>
+                        <div class="note-box">Semua komponen telah<br>dikeluarkan dari kemasan<br>& tersebar di sekitar
+                            alas
+                        </div>
+                        <div class="spacer"></div>
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">5</div>
+                            <div class="node-label">Lihat Label AR yang Muncul di Setiap Komponen</div>
+                            <div class="node-sublabel">nama, nomor & ukuran komponen</div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S4</div>
+                            <div class="node-label">Tampilkan Label Nama & Identifikasi Komponen via AR Overlay</div>
+                            <div class="node-sublabel">object recognition + label render</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S5</div>
+                            <div class="node-label">Tampilkan Animasi 3D Step Pertama di Atas Alas Datar</div>
+                            <div class="node-sublabel">3D overlay anchor = gambar alas</div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <!-- ── NAVIGASI ── -->
+                    <div class="section-divider-ad">
+                        <span class="section-tag-ad tag-nav">NAVIGASI MANDIRI</span>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">6</div>
+                            <div class="node-label">Ikuti Animasi 3D — Rakit Komponen Sesuai Panduan</div>
+                            <div class="node-sublabel">aksi fisik nyata oleh pengguna</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">7</div>
+                            <div class="node-label">Tap Layar untuk Lanjut / Kembali ke Step Sebelumnya</div>
+                            <div class="node-sublabel">navigasi mandiri step by step</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <!-- DECISION -->
+                        <div class="node-decision-wrap">
+                            <div class="node-decision">
+                                <div class="node-decision-label">Step<br>selesai?</div>
+                            </div>
+                            <div class="decision-branches">
+                                <span class="branch-label branch-no">Tidak → ulangi</span>
+                                <span class="branch-label branch-yes">Ya ↓</span>
+                            </div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <!-- DECISION 2 -->
+                        <div class="node-decision-wrap">
+                            <div class="node-decision">
+                                <div class="node-decision-label">Semua<br>step done?</div>
+                            </div>
+                            <div class="decision-branches">
+                                <span class="branch-label branch-no">Tidak → lanjut</span>
+                                <span class="branch-label branch-yes">Ya ↓</span>
+                            </div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <div class="lane-col">
+                        <div style="height: 2rem;"></div>
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S6</div>
+                            <div class="node-label">Update Animasi 3D ke Step Berikutnya</div>
+                            <div class="node-sublabel">re-render overlay di alas datar</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:14px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S7</div>
+                            <div class="node-label">Highlight Komponen yang Diperlukan di Step Ini</div>
+                            <div class="node-sublabel">focus AR label on active part</div>
+                        </div>
+                        <div class="spacer" style="height: 5rem;"></div>
+                    </div>
+
+                    <!-- ── END ── -->
+                    <div class="section-divider-ad">
+                        <span class="section-tag-ad tag-end">SELESAI</span>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="node-action user-node" style="position:relative">
+                            <div class="step-badge">8</div>
+                            <div class="node-label">Furnitur Selesai Dirakit</div>
+                            <div class="node-sublabel">perakitan berhasil</div>
+                        </div>
+                        <div class="arrow">
+                            <div class="arrow-line" style="height:16px"></div>
+                            <div class="arrow-head"></div>
+                        </div>
+                        <div class="node-terminal end" style="font-size:18px;">■</div>
+                        <div class="spacer"></div>
+                    </div>
+
+                    <div class="lane-col">
+                        <div class="node-action system-node" style="position:relative">
+                            <div class="step-badge">S8</div>
+                            <div class="node-label">Tampilkan Layar Sukses & Hasil Akhir 3D Preview</div>
+                            <div class="node-sublabel">completion screen + AR final view</div>
+                        </div>
+                        <div class="spacer"></div>
+                    </div>
+
+                </div>
+
+                <div class="diagram-footer">
+                    <span class="footer-note">Rakitin · AR Assembly Guide · Interaction Flow / Activity Diagram</span>
+                    <span class="footer-note">UI/UX Digital Immersive · 2025</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="page-footer">
+            <p>Experience Map & Activity Diagram · <span class="highlight">Rakitin</span> · AR Assembly Guide
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ===== TAB NAVIGATION HIGHLIGHT =====
+        const tabExp = document.getElementById('tabExp');
+        const tabAct = document.getElementById('tabAct');
+        const sectionExp = document.getElementById('experience-map');
+        const sectionAct = document.getElementById('activity-diagram');
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target === sectionExp) {
+                        tabExp.classList.add('active');
+                        tabAct.classList.remove('active');
+                    } else if (entry.target === sectionAct) {
+                        tabAct.classList.add('active');
+                        tabExp.classList.remove('active');
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        sectionObserver.observe(sectionExp);
+        sectionObserver.observe(sectionAct);
+    </script>
+
+</body>
+
+</html>

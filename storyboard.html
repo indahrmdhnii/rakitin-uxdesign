@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rakitin - Story Board: Perjalanan Perakitan Langkah demi Langkah">
+    <title>Rakitin - Story Board</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Turbo Hotwire CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.5/dist/turbo.es2017-umd.js"></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- ===== STICKY NAV ===== -->
+    <nav class="tab-nav">
+        <div class="tab-nav-inner">
+            <a href="index.html" class="tab-nav-brand">
+                <span class="brand-dot"></span>
+                Rakit<em>in</em>
+            </a>
+            <div class="tab-links">
+                <a href="index.html" class="tab-link" id="tabExp">Experience Map</a>
+                <a href="scene-sketch.html" class="tab-link" id="tabSketch">Scene Sketch</a>
+                <a href="storyboard.html" class="tab-link active" id="tabStoryboard">Story Board</a>
+                <a href="interaction-flow.html" class="tab-link" id="tabFlow">Interaction Flow</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container page-container">
+
+        <!-- ===================================================================
+             PART 3 — STORY BOARD
+        ==================================================================== -->
+        <section id="storyboard">
+
+            <!-- HERO -->
+            <header class="hero">
+                <div class="hero-badge"><span class="dot"></span> User Journey</div>
+                <h1><span class="gradient-text">Story Board</span></h1>
+                <p>Urutan kronologis langkah demi langkah perjalanan pengguna saat merakit furnitur menggunakan aplikasi
+                    Rakitin.</p>
+            </header>
+
+            <!-- SHOWCASE IMAGE -->
+            <div class="showcase-visual" style="margin-bottom:48px;">
+                <div class="showcase-image-wrapper">
+                    <img src="./Story Board Rakitin.png" alt="Story Board Rakitin" class="showcase-image"
+                        style="max-height: 580px;">
+                    <div class="image-caption-badge">Klik untuk memperbesar storyboard</div>
+                </div>
+            </div>
+
+            <!-- DETAILED BREAKDOWN -->
+            <div class="storyboard-breakdown">
+                <div class="section-title">
+                    <h2>Analisis Langkah Storyboard</h2>
+                    <p>Penjelasan detail alur UX untuk setiap panel storyboard di atas</p>
+                </div>
+
+                <div class="storyboard-grid">
+
+                    <!-- Card 1 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">1</div>
+                            <h3 class="card-step-title">Inisiasi & Splash Screen</h3>
+                            <p class="card-step-desc">Pengguna membuka aplikasi Rakitin. Sistem memuat aset penting dan
+                                mempersiapkan mesin ARCore/ARKit secara instan di latar belakang.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Mengurangi waktu tunggu dan memberikan feedback visual awal
+                                yang responsif.</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">2</div>
+                            <h3 class="card-step-title">Pemindaian Gambar Target</h3>
+                            <p class="card-step-desc">Kamera diaktifkan dan mendeteksi penempatan alas kemasan. Panduan
+                                kotak melingkar mempermudah pemosisian pemindaian bidang.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Memastikan kestabilan tracking dengan memandu pengguna
+                                mensejajarkan kamera secara natural.</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">3</div>
+                            <h3 class="card-step-title">Overlay Pengenalan Komponen</h3>
+                            <p class="card-step-desc">Setiap bagian furnitur yang tersebar diidentifikasi dengan label
+                                3D. Terlihat jumlah papan samping, rak tengah, alas, dan sekrup.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Mengeliminasi kebingungan akibat bagian-bagian fisik yang
+                                serupa namun berbeda ukuran.</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">4</div>
+                            <h3 class="card-step-title">Panduan Pemasangan Interaktif</h3>
+                            <p class="card-step-desc">Instruksi perakitan disajikan dalam bentuk animasi 3D yang
+                                bergerak secara bertahap di atas marker, memvisualisasikan penempatan sekrup.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Mengganti buku manual kertas yang statis dengan visualisasi
+                                spasial 3D yang mudah ditiru.</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">5</div>
+                            <h3 class="card-step-title">Detail & Spesifikasi Tambahan</h3>
+                            <p class="card-step-desc">Sistem memunculkan panel pop-up interaktif saat komponen kecil
+                                terpilih (seperti sekrup M6) untuk detail kuantitas dan metode pasang.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Menyajikan informasi secara 'progressive disclosure' agar
+                                layar tidak terlalu padat.</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="storyboard-card">
+                        <div class="card-main-content">
+                            <div class="card-step-badge">6</div>
+                            <h3 class="card-step-title">Konfirmasi & Sukses Perakitan</h3>
+                            <p class="card-step-desc">Setelah semua bagian terpasang, layar sukses muncul dan
+                                menampilkan pratinjau hologram 3D hasil perakitan yang sukses.</p>
+                        </div>
+                        <div class="card-ux-highlight">
+                            <div class="ux-highlight-label">UX Objective</div>
+                            <div class="ux-highlight-text">Memberikan rasa lega, kepuasan emosional, dan validasi bahwa
+                                langkah perakitan benar.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LIGHTBOX MODAL -->
+        <div class="lightbox-modal">
+            <div class="lightbox-content">
+                <button class="lightbox-close">&times;</button>
+                <img src="./Story Board Rakitin.png" alt="Story Board Rakitin Enlarged" class="lightbox-image">
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="page-footer">
+            <p>Experience Map & Activity Diagram · <span class="highlight">Rakitin</span> · AR Assembly Guide
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
